@@ -109,8 +109,8 @@ body {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 16px 0;
-  font-size: 22px;
+  padding: 20px 0;
+  font-size: 15px;
   background: transparent;
   cursor: pointer;
 }
@@ -135,7 +135,7 @@ body {
   display: none;
   padding-left: 25px;
   padding-bottom: 15px;
-  font-size: 25px;
+  font-size: 20px;
   line-height: 1.6;
   font-weight: 400;
 }
