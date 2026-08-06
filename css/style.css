@@ -164,6 +164,12 @@ body {
   gap: 12px;
 }
 
+.footer-text  {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 .footer-nav {
   display: flex;
   flex-wrap: wrap;
