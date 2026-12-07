@@ -1,0 +1,246 @@
+@use "sass:math" as *;
+@use "../function/functions" as *;
+
+.p-feature {
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #f7f3ef;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 500;
+
+  .p-feature__intro {
+    position: relative;
+    padding-block-start: mobile-length(16.23);
+    background: url("../../image/feature/sparkles.webp") top center / 100% auto no-repeat;
+  }
+
+  .p-feature__title {
+    position: relative;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(32.523);
+    font-weight: 600;
+    line-height: div(43.8, 32.523);
+    text-align: center;
+  }
+
+  .p-feature__scene {
+    position: relative;
+    padding-block-start: mobile-length(28.27);
+  }
+
+  .p-feature__stretch {
+    position: relative;
+    width: mobile-length(310.23);
+    height: mobile-length(206.384);
+    margin-inline-start: auto;
+    object-fit: cover;
+  }
+
+  .p-feature__message {
+    position: absolute;
+    inset-block-start: mobile-length(12.93);
+    inset-inline-start: 0;
+    z-index: 1;
+    width: mobile-length(224.15);
+    padding: mobile-length(11.03) mobile-length(2.15) mobile-length(7.29) 0;
+    border-start-end-radius: mobile-length(12.784);
+    border-end-end-radius: mobile-length(12.784);
+    background-color: #fff;
+    font-size: mobile-length(16.693);
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .p-feature__morning {
+    margin-block-start: mobile-length(1.68);
+    padding-inline-start: mobile-length(15);
+    color: #f18993;
+    font-size: mobile-length(23.949);
+    text-align: start;
+  }
+
+  .p-feature__leaf {
+    position: absolute;
+    z-index: 1;
+    width: mobile-length(122.629);
+    height: mobile-length(68.673);
+    overflow: hidden;
+    opacity: 0.7;
+    pointer-events: none;
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      background-image: url("../../image/shared/leaf-branches.webp");
+      background-position: center bottom;
+      background-size: 100% auto;
+      background-repeat: no-repeat;
+      content: "";
+    }
+  }
+
+  .p-feature__leaf--left {
+    inset-block-start: mobile-length(6.72);
+    inset-inline-start: mobile-length(-47.66);
+    transform: rotate(50.06deg);
+  }
+
+  .p-feature__leaf--right {
+    inset-block-start: mobile-length(6.72);
+    inset-inline-start: mobile-length(300.38);
+    transform: rotate(129.94deg) scaleY(-1);
+  }
+
+  .p-feature__leaf--scene {
+    inset-block-start: mobile-length(92.19);
+    inset-inline-start: mobile-length(-53.81);
+    width: mobile-length(151.604);
+    height: mobile-length(77.514);
+    transform: rotate(-149.62deg);
+
+    &::before {
+      background-position: center top;
+    }
+  }
+
+  .p-feature__reasons {
+    padding-block-start: mobile-length(4.05);
+  }
+
+  .p-feature__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: mobile-length(0.831);
+    padding-inline-start: mobile-length(9.84);
+    color: #f18993;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(26.036);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .p-feature__reading {
+    font-size: mobile-length(14.217);
+    font-weight: 900;
+  }
+
+  .p-feature__lead {
+    margin-block: mobile-length(6.25) mobile-length(16.98);
+    font-size: mobile-length(20.127);
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .p-feature__checklist {
+    position: relative;
+    padding: mobile-length(17) 0 mobile-length(10.65) mobile-length(98.95);
+    background-color: #fff;
+  }
+
+  .p-feature__list {
+    display: grid;
+    gap: mobile-length(4.649);
+  }
+
+  .p-feature__item {
+    display: flex;
+    align-items: center;
+    gap: mobile-length(4.9);
+    font-size: mobile-length(20.234);
+    line-height: div(30.351, 20.234);
+
+    &::before {
+      flex: 0 0 mobile-length(14.165);
+      aspect-ratio: 14.1654 / 13.1568;
+      background: url("../../image/shared/check.svg") center / contain no-repeat;
+      content: "";
+    }
+  }
+
+  .p-feature__note {
+    position: absolute;
+    inset-block-start: mobile-length(59);
+    inset-inline-start: mobile-length(286);
+    padding-inline-end: mobile-length(5);
+    color: #000;
+    font-family: Yomogi, cursive;
+    font-size: mobile-length(13);
+    font-weight: 400;
+    line-height: div(13.098, 13);
+    transform: rotate(5.08deg);
+
+    .p-feature__note-line {
+      margin-inline-start: mobile-length(15);
+    }
+
+    &::before,
+    &::after {
+      position: absolute;
+      background: center / contain no-repeat;
+      content: "";
+    }
+
+    &::before {
+      inset-block-start: mobile-length(19);
+      inset-inline-start: mobile-length(-12);
+      width: mobile-length(16.6355);
+      aspect-ratio: 16.6355 / 14.4229;
+      background-image: url("../../image/feature/arrow.svg");
+      transform: rotate(-10.13deg);
+    }
+
+    &::after {
+      inset-block-start: 0;
+      inset-inline-end: mobile-length(-3);
+      width: mobile-length(9.49886);
+      aspect-ratio: 9.49886 / 9.83112;
+      background-image: url("../../image/feature/rays.svg");
+    }
+  }
+
+  .p-feature__leggings {
+    width: mobile-length(353.693);
+    margin-inline: auto;
+  }
+
+  .p-feature__conclusion {
+    position: relative;
+    padding-block: mobile-length(11.87) mobile-length(9.16);
+    padding-inline-start: mobile-length(14);
+    font-size: mobile-length(16.046);
+    line-height: 1.5;
+    text-align: center;
+
+    .p-feature__conclusion-emphasis {
+      display: block;
+      color: #f18993;
+      font-size: mobile-length(33.896);
+      font-weight: 500;
+      letter-spacing: mobile-length(-0.38);
+
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (background-clip: text) {
+          background-image: linear-gradient(105deg, #f18993 43%, #fff3e3 50%, #f18993 57%);
+          background-position: 100% 0;
+          background-size: 250% 100%;
+          background-clip: text;
+          color: transparent;
+          animation: feature-text-shine 3.5s ease-in-out infinite;
+        }
+      }
+    }
+  }
+}
+
+@keyframes feature-text-shine {
+  0%, 60% {
+    background-position: 100% 0;
+  }
+
+  88%, 100% {
+    background-position: 0 0;
+  }
+}

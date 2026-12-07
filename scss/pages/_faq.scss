@@ -1,0 +1,84 @@
+@use "../function/functions" as *;
+
+.p-faq {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #fff;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: mobile-length(-12.28);
+    width: mobile-length(122.629);
+    height: mobile-length(68.673);
+    background-image: url("../../image/shared/leaf-branches.webp");
+    background-position: center bottom;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+    content: "";
+  }
+
+  &::before {
+    inset-inline-start: mobile-length(-45.625);
+    transform: rotate(50.06deg);
+  }
+
+  &::after {
+    inset-inline-end: mobile-length(-43.045);
+    transform: rotate(129.94deg) scaleY(-1);
+  }
+
+  .p-faq__title {
+    padding-block: mobile-length(30.47) mobile-length(24.19);
+    font-size: mobile-length(35.78);
+    font-weight: 500;
+    line-height: mobile-length(53.67);
+    text-align: center;
+  }
+
+  .p-faq__list {
+    width: mobile-length(323);
+    margin: 0 auto mobile-length(37.84);
+    transform: translateX(mobile-length(-1));
+  }
+
+  .p-faq__item {
+    padding: 0 mobile-length(3.98) mobile-length(10.83);
+    box-shadow: inset 0 mobile-length(-1) #f8b9be;
+  }
+
+  .p-faq__item + .p-faq__item {
+    margin-block-start: mobile-length(12.84);
+  }
+
+  .p-faq__item:nth-child(2) {
+    margin-block-start: mobile-length(15.84);
+  }
+
+  .p-faq__item:last-child {
+    padding-block-end: mobile-length(11.16);
+  }
+
+  .p-faq__question,
+  .p-faq__answer {
+    font-size: mobile-length(18);
+  }
+
+  .p-faq__question {
+    font-weight: 350;
+    line-height: mobile-length(17.045);
+  }
+
+  .p-faq__answer {
+    margin-block-start: mobile-length(9.955);
+    font-weight: 700;
+    line-height: mobile-length(24);
+  }
+}

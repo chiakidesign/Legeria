@@ -1,0 +1,91 @@
+@use "../function/functions" as *;
+
+.p-product {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #504e4e;
+  color: #fff;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 500;
+  text-align: center;
+
+  &::before {
+    display: block;
+    width: mobile-length(55.35);
+    height: mobile-length(16.62);
+    margin: mobile-length(15.54) auto mobile-length(8.84);
+    background-color: #fff;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+  }
+
+  .p-product__intro {
+    font-size: mobile-length(23.316);
+    line-height: mobile-length(31.088);
+  }
+
+  .p-product__title {
+    margin-block-start: mobile-length(5.672);
+    font-size: mobile-length(27.486);
+    font-weight: 500;
+    line-height: mobile-length(36.648);
+  }
+
+  .p-product__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: mobile-length(0.938);
+    margin-block-start: mobile-length(1.482);
+    padding-inline-start: mobile-length(3.94);
+    color: #f18993;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(29.392);
+    font-weight: 700;
+    line-height: mobile-length(44.089);
+  }
+
+  .p-product__reading {
+    font-size: mobile-length(16.05);
+    font-weight: 900;
+  }
+
+  .p-product__frame {
+    width: mobile-length(269);
+    aspect-ratio: 1;
+    margin: mobile-length(4.421) auto mobile-length(15.6);
+    overflow: hidden;
+    border-radius: 50%;
+    background-color: #fff;
+    transform: translateX(mobile-length(2));
+  }
+
+  .p-product__photo {
+    width: auto;
+    height: 100%;
+    margin-inline-start: mobile-length(73.64);
+  }
+
+  .p-product__leaf {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: mobile-length(28.72);
+    width: mobile-length(122.629);
+    height: mobile-length(68.673);
+    background: url("../../image/shared/leaf-sprig.webp") center bottom / 100% 100% no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .p-product__leaf--left {
+    inset-inline-start: mobile-length(-44.665);
+    transform: rotate(50.06deg);
+  }
+
+  .p-product__leaf--right {
+    inset-inline-end: mobile-length(-52.375);
+    transform: rotate(129.94deg) scaleY(-1);
+  }
+}

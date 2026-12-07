@@ -1,0 +1,25 @@
+@use "../function/functions" as *;
+
+.l-footer {
+  max-inline-size: rem(750);
+  margin-inline: auto;
+  background-color: #f7f3ef;
+  color: #504e4e;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  text-align: center;
+
+  .l-footer__message {
+    padding-block-start: rem(18);
+    font-size: rem(13.526);
+    font-weight: 500;
+    line-height: rem(17.898);
+  }
+
+  .l-footer__copyright {
+    display: block;
+    padding-block: rem(5) rem(12);
+    font-size: rem(12.13);
+    font-weight: 700;
+    line-height: rem(18.195);
+  }
+}

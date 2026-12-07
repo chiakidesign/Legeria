@@ -1,0 +1,190 @@
+@use "sass:list" as *;
+@use "../function/functions" as *;
+
+// Keep the artwork and its text aligned to the 375px mobile design.
+.l-lp {
+  inline-size: 100%;
+  max-inline-size: rem(750);
+  margin-inline: auto;
+}
+
+.p-fv {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #f7f3ef;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  &::before {
+    position: absolute;
+    inset-block-start: mobile-length(-141.3);
+    inset-inline-start: mobile-length(-152.3);
+    width: mobile-length(318.92);
+    aspect-ratio: 318.92 / 515.156;
+    background: url("../../image/fv/glow.svg") center / contain no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+
+  .p-fv__title,
+  .p-fv__brand,
+  .p-fv__name {
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  }
+
+  .p-fv__title,
+  .p-fv__brand {
+    color: #f5727f;
+  }
+
+  .p-fv__title {
+    text-shadow: mobile-length(2) mobile-length(2) mobile-length(4) rgb(255 255 255 / 90%);
+  }
+
+  .p-fv__headline {
+    position: absolute;
+    inset-block-start: mobile-length(25.17);
+    inset-inline-start: mobile-length(21.38);
+    font-size: fv-font-size(33.97);
+    font-weight: 500;
+    line-height: 1.44;
+
+    .p-fv__headline-emphasis {
+      font-size: fv-font-size(42.17);
+      font-weight: 700;
+      letter-spacing: mobile-length(-5.06);
+      margin-inline-end: mobile-length(1.6);
+    }
+  }
+
+  .p-fv__tagline {
+    font-size: fv-font-size(45.573);
+    font-weight: 700;
+    line-height: 1.42;
+
+    span {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: mobile-length(45.21);
+      height: mobile-length(64.85);
+      transform: translate(-50%, -50%) rotate(var(--rotation));
+    }
+
+    // Glyph centers and rotations from the lettering in the mobile frame.
+    $glyphs: (43.05, 107.26, 7.75deg), (87.83, 116.83, 2.8deg),
+      (122.36, 110.81, -1.6deg), (164.52, 107.93, -7.89deg),
+      (208.99, 103.86, -1.94deg), (254.87, 105.31, 6.11deg),
+      (302.08, 113.91, 16.03deg), (324.59, 126.69, 16.03deg);
+
+    @for $index from 1 through length($glyphs) {
+      $glyph: nth($glyphs, $index);
+
+      span:nth-child(#{$index}) {
+        inset-inline-start: mobile-length(nth($glyph, 1));
+        inset-block-start: mobile-length(nth($glyph, 2));
+        --rotation: #{nth($glyph, 3)};
+      }
+    }
+
+    span:nth-child(2) {
+      font-size: fv-font-size(36.177);
+      font-weight: 400;
+    }
+
+    span:last-child {
+      width: mobile-length(30.045);
+      font-size: fv-font-size(30.28);
+    }
+  }
+
+  .p-fv__brand {
+    position: absolute;
+    inset-block-start: mobile-length(149.33);
+    inset-inline-start: mobile-length(26.15);
+    display: flex;
+    align-items: center;
+    gap: mobile-length(0.69);
+    font-size: fv-font-size(21.646);
+    font-weight: 900;
+    line-height: 1.5;
+  }
+
+  .p-fv__reading {
+    font-size: fv-font-size(11.82);
+  }
+
+  .p-fv__name {
+    position: absolute;
+    inset-block-start: mobile-length(182.39);
+    inset-inline-start: mobile-length(25.2);
+    font-size: fv-font-size(22.385);
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .p-fv__size-hyphen {
+    position: relative;
+    inset-block-start: -0.1em;
+  }
+
+  .p-fv__sizes {
+    position: absolute;
+    inset-block-start: mobile-length(214.76);
+    inset-inline-start: mobile-length(26.25);
+    display: flex;
+    align-items: baseline;
+    gap: mobile-length(5);
+    width: mobile-length(126.917);
+    padding-block: mobile-length(2.2);
+    padding-inline-start: mobile-length(0.84);
+    box-shadow:
+      inset 0 mobile-length(0.905174) #504e4e,
+      inset 0 mobile-length(-0.905174) #504e4e;
+    font-size: fv-font-size(20.265);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .p-fv__size-label {
+    font-size: fv-font-size(13.011);
+  }
+
+  .p-fv__feature {
+    position: absolute;
+    display: grid;
+    place-content: center;
+    width: mobile-length(89.204);
+    aspect-ratio: 89.204 / 89.147;
+    border-radius: 50%;
+    background-image: linear-gradient(
+      151.67deg,
+      rgb(241 137 147 / 75%) 31.9%,
+      rgb(255 213 123 / 75%) 91.9%
+    );
+    color: #fff;
+    font-family: "Zen Maru Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-size: fv-font-size(16);
+    font-weight: 500;
+    line-height: 1.125;
+    text-align: center;
+  }
+
+  .p-fv__feature--fit {
+    inset-block-start: mobile-length(273.54);
+    inset-inline-start: mobile-length(14.18);
+    letter-spacing: mobile-length(-1.28);
+  }
+
+  .p-fv__feature--care {
+    inset-block-start: mobile-length(288.56);
+    inset-inline-start: mobile-length(89.35);
+  }
+
+  .p-fv__feature--design {
+    inset-block-start: mobile-length(348.66);
+    inset-inline-start: mobile-length(47.25);
+  }
+}

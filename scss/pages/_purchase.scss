@@ -1,0 +1,274 @@
+@use "../function/functions" as *;
+
+.p-purchase {
+  container-type: inline-size;
+  display: flow-root;
+  // Overlap the transparent portion of the preceding curved transition.
+  margin-block-start: -19.2%;
+  background-color: #f7f3ef;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 500;
+
+  .p-purchase__intro {
+    position: relative;
+    padding: mobile-length(86) 0 mobile-length(43.36) mobile-length(29.7);
+  }
+
+  .p-purchase__photo {
+    position: absolute;
+    inset-block-start: mobile-length(-32);
+    inset-inline-start: mobile-length(253);
+    width: mobile-length(88);
+    height: mobile-length(281);
+    object-fit: cover;
+  }
+
+  .p-purchase__title {
+    font-weight: 500;
+  }
+
+  .p-purchase__brand {
+    display: flex;
+    align-items: center;
+    gap: mobile-length(0.938);
+    color: #f18993;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(29.392);
+    font-weight: 700;
+    line-height: mobile-length(44.089);
+  }
+
+  .p-purchase__reading {
+    font-size: mobile-length(16.05);
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .p-purchase__name {
+    display: block;
+    margin-block-start: mobile-length(1.361);
+    margin-inline-start: mobile-length(24.3);
+    font-size: mobile-length(26.73);
+    line-height: mobile-length(40.095);
+  }
+
+  .p-purchase__size-hyphen {
+    position: relative;
+    inset-block-start: -0.1em;
+  }
+
+  .p-purchase__sizes {
+    width: mobile-length(167.898);
+    margin-block-start: mobile-length(5.095);
+    margin-inline-start: mobile-length(21.3);
+    padding-inline-start: mobile-length(3);
+    box-shadow:
+      inset 0 mobile-length(0.83) #504e4e,
+      inset 0 mobile-length(-0.83) #504e4e;
+    font-size: mobile-length(23.202);
+    line-height: mobile-length(37);
+  }
+
+  .p-purchase__offer {
+    position: relative;
+    display: grid;
+    grid-template-rows: mobile-length(83.93) mobile-length(64) mobile-length(59.191);
+    width: mobile-length(336);
+    min-height: mobile-length(238);
+    margin-inline: auto;
+    padding: mobile-length(13) mobile-length(24) mobile-length(17.88);
+    border-radius: mobile-length(20.455);
+    background-color: #fff;
+    box-shadow: mobile-length(1) mobile-length(1) mobile-length(2) rgb(14 18 35 / 13%);
+  }
+
+  .p-purchase__offer-head {
+    display: grid;
+    grid-template-columns: mobile-length(66.25) 1fr;
+    align-items: start;
+    gap: mobile-length(11.25);
+    padding-inline: mobile-length(7.5) mobile-length(5);
+  }
+
+  .p-purchase__quantity {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    width: mobile-length(66.25);
+    aspect-ratio: 1;
+    margin-block-start: mobile-length(3.42);
+    padding-block-start: mobile-length(11.5);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffe4e7, #fbd2d7);
+    font-size: mobile-length(22.562);
+    font-weight: 400;
+    line-height: mobile-length(39.93);
+
+    span {
+      font-size: mobile-length(29.67);
+      font-weight: 500;
+    }
+  }
+
+  .p-purchase__benefit {
+    width: mobile-length(198);
+    text-align: center;
+  }
+
+  .p-purchase__offer-lead {
+    color: #4cb844;
+    font-size: mobile-length(18.963);
+    line-height: mobile-length(28.445);
+  }
+
+  .p-purchase__offer-detail {
+    display: grid;
+    place-items: center;
+    min-height: mobile-length(39);
+    margin-block-start: mobile-length(1.555);
+    border-radius: mobile-length(20);
+    background-color: #eaf8e9;
+    font-family: Roboto, "Noto Sans JP", sans-serif;
+    font-size: mobile-length(23.011);
+    font-weight: 400;
+    line-height: mobile-length(30.682);
+  }
+
+  .p-purchase__prices {
+    display: grid;
+    grid-template-columns: mobile-length(76) mobile-length(15.5) 1fr;
+    align-items: center;
+    gap: mobile-length(9);
+    padding-inline-start: mobile-length(7);
+  }
+
+  .p-purchase__regular {
+    text-align: center;
+    font-size: mobile-length(18.963);
+    line-height: mobile-length(28.445);
+    white-space: nowrap;
+
+    .p-purchase__regular-amount {
+      font-size: mobile-length(20.422);
+    }
+  }
+
+  .p-purchase__prices::after {
+    grid-area: 1 / 2;
+    width: 100%;
+    height: mobile-length(30);
+    background: linear-gradient(135deg, #ffe6e8, #f9bdc5);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    content: "";
+  }
+
+  .p-purchase__price {
+    display: block;
+    grid-column: 3;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(33);
+    font-weight: 400;
+    line-height: mobile-length(63.076);
+    white-space: nowrap;
+
+    .p-purchase__price-amount {
+      font-size: mobile-length(47.307);
+      font-weight: 600;
+    }
+  }
+
+  .p-purchase__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: mobile-length(4);
+    width: 100%;
+    min-height: mobile-length(59.191);
+    border-radius: mobile-length(36.187);
+    background-color: #f18993;
+    box-shadow: mobile-length(1) mobile-length(2) mobile-length(2) rgb(14 18 35 / 38%);
+    color: #fff;
+    font-size: mobile-length(19.01);
+    font-weight: 700;
+    line-height: mobile-length(30.682);
+    letter-spacing: mobile-length(-0.76);
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:not(:focus-visible):not(:active) {
+        animation: purchase-button-pulse 2s ease-out infinite;
+      }
+    }
+
+    &::after {
+      width: mobile-length(14);
+      height: mobile-length(15.5);
+      background-color: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      content: "";
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  .p-purchase__offer:first-of-type .p-purchase__button {
+    font-size: mobile-length(23.011);
+    letter-spacing: 0;
+  }
+
+  .p-purchase__bundle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: mobile-length(7);
+    margin-block: mobile-length(11) mobile-length(3.555);
+    color: #f40000;
+    font-size: mobile-length(18.963);
+    line-height: mobile-length(28.445);
+
+    &.is-blinking {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: purchase-bundle-blink 1.4s ease-in-out infinite;
+      }
+    }
+
+    &::before,
+    &::after {
+      width: mobile-length(15.5);
+      height: mobile-length(13.4);
+      background-color: #ffb3a6;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      content: "";
+    }
+  }
+
+  .p-purchase__offer + .p-purchase__offer {
+    margin-block-start: mobile-length(11);
+  }
+
+  .p-purchase__offer:last-child {
+    margin-block-end: mobile-length(30);
+  }
+}
+
+@keyframes purchase-bundle-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes purchase-button-pulse {
+  0%, 40%, 60%, 80%, 100% {
+    transform: scale(1);
+  }
+
+  50%, 70% {
+    transform: scale(0.95);
+  }
+}

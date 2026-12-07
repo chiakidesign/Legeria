@@ -1,0 +1,32 @@
+.btn {
+    display: flex;
+    width: 30.1rem;
+    height: 7rem;
+    background-color: #fff;
+    color: #000;
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #000;
+    border-radius: 50px;
+
+    @media ( any-hover: hover) {
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        &:active  {
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(4px);
+        }
+    }
+        // スマホでは白文字に緑背景のみ
+        @media ( any-hover: none) {
+            &:active  {
+                background-color: #000;
+                color: #fff;
+            }
+        }
+}

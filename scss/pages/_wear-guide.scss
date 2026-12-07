@@ -1,0 +1,69 @@
+@use "../function/functions" as *;
+
+.p-wear-guide {
+  container-type: inline-size;
+  background-color: #f7f3ef;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  .p-wear-guide__title {
+    padding-block: mobile-length(30.38) mobile-length(11.858);
+    font-size: mobile-length(37.074);
+    font-weight: 400;
+    line-height: mobile-length(49.432);
+    text-align: center;
+  }
+
+  .p-wear-guide__steps {
+    display: grid;
+    padding: 0 mobile-length(18) mobile-length(33.56) mobile-length(27.27);
+  }
+
+  .p-wear-guide__step + .p-wear-guide__step {
+    margin-block-start: mobile-length(6.56);
+  }
+
+  .p-wear-guide__step:last-child {
+    margin-block-start: mobile-length(9.44);
+  }
+
+  .p-wear-guide__label,
+  .p-wear-guide__instruction {
+    font-size: mobile-length(18.963);
+    font-weight: 500;
+    line-height: mobile-length(28.445);
+  }
+
+  .p-wear-guide__instruction {
+    display: grid;
+    grid-template-columns: mobile-length(83) minmax(0, 1fr);
+    align-items: center;
+    column-gap: mobile-length(22);
+    padding-inline-start: mobile-length(27.73);
+  }
+
+  .p-wear-guide__illustration {
+    width: mobile-length(83);
+    aspect-ratio: 83 / 109;
+    border-radius: mobile-length(10);
+    background-image: url("../../image/wear-guide/step-illustrations.webp");
+    background-repeat: no-repeat;
+    box-shadow: mobile-length(1) mobile-length(1) mobile-length(4) rgb(14 18 35 / 13%);
+  }
+
+  // Each cell uses the crop coordinates of its Figma image fill.
+  .p-wear-guide__illustration--step-1 {
+    background-position: left mobile-length(-72.0772) top mobile-length(-62.2826);
+    background-size: 351.32% 400.29%;
+  }
+
+  .p-wear-guide__illustration--step-2 {
+    background-position: left mobile-length(-78.0034) top mobile-length(-202.6964);
+    background-size: 369.09% 420.54%;
+  }
+
+  .p-wear-guide__illustration--step-3 {
+    background-position: left mobile-length(-76.5758) top mobile-length(-349.999);
+    background-size: 382.46% 435.78%;
+  }
+}

@@ -1,0 +1,123 @@
+@use "../function/functions" as *;
+
+.p-size-guide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #fff;
+  color: #504e4e;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  text-align: center;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: mobile-length(-11.28);
+    width: mobile-length(122.629);
+    height: mobile-length(68.673);
+    background-image: url("../../image/shared/leaf-branches.webp");
+    background-position: center bottom;
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+    content: "";
+  }
+
+  &::before {
+    inset-inline-start: mobile-length(-43.625);
+    transform: rotate(50.06deg);
+  }
+
+  &::after {
+    inset-inline-end: mobile-length(-45.045);
+    transform: rotate(129.94deg) scaleY(-1);
+  }
+
+  .p-size-guide__title {
+    padding-block: mobile-length(30.22) mobile-length(21.634);
+    font-size: mobile-length(32.599);
+    font-weight: 400;
+    line-height: mobile-length(43.466);
+  }
+
+  .p-size-guide__table {
+    width: mobile-length(328.125);
+    margin: 0 auto mobile-length(30.666);
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: mobile-length(1.5) solid #f18993;
+    border-radius: mobile-length(20);
+    table-layout: fixed;
+    font-weight: 500;
+
+    th,
+    td {
+      padding: 0;
+      text-align: center;
+      vertical-align: middle;
+      font-weight: inherit;
+    }
+
+    :is(th, td) + :is(th, td) {
+      border-inline-start: mobile-length(1) solid #f18993;
+    }
+
+    thead th {
+      height: mobile-length(56.678);
+      font-size: mobile-length(27.775);
+    }
+
+    tbody {
+      background-color: #f7f3ef;
+
+      th,
+      td {
+        height: mobile-length(72.167);
+        border-block-start: mobile-length(1) solid #f18993;
+      }
+
+      th {
+        font-size: mobile-length(30.458);
+      }
+
+      td {
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+        font-size: mobile-length(25.768);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+    }
+
+    .p-size-guide__size-heading {
+      font-size: mobile-length(17.26);
+      line-height: 1.06;
+
+      span {
+        display: block;
+      }
+    }
+  }
+
+  .p-size-guide__range-mark {
+    position: relative;
+    inset-block-start: mobile-length(-4);
+    font-size: mobile-length(15.77);
+  }
+
+  .p-size-guide__hyphen {
+    position: relative;
+    inset-block-start: mobile-length(-3);
+  }
+
+  .p-size-guide__size-column {
+    width: mobile-length(83.49);
+  }
+
+  .p-size-guide__height-column {
+    width: mobile-length(127);
+  }
+}

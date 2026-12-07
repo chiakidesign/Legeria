@@ -1,0 +1,16 @@
+@use "sass:math" as *;
+@use "sass:string" as *;
+
+@function rem($px) {
+  @return div($px, 16) * 1rem;
+}
+
+// Keep artwork-aligned dimensions proportional to the 375px mobile comp.
+@function mobile-length($pixels) {
+  @return div($pixels, 375) * 100cqw;
+}
+
+// Use the same scale limits for every font size in the first view.
+@function fv-font-size($pixels) {
+  @return unquote("clamp(#{rem($pixels * div(320, 375))}, #{mobile-length($pixels)}, #{rem($pixels * 2)})");
+}

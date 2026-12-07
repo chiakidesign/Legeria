@@ -1,0 +1,9 @@
+@use "../mixins/mixins" as *;
+@use "../function/variables" as *;
+
+.section-inner {
+    // max-width: 140rem; PCの大きい画面でも見やすいように最大幅を設定
+    width: 100%;
+    margin-inline: auto;   
+    padding-inline: 1.5rem;
+}

@@ -1,0 +1,218 @@
+@use "../function/functions" as *;
+
+.p-points {
+  overflow: hidden;
+  container-type: inline-size;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  text-align: center;
+
+  .p-points__title {
+    position: relative;
+    isolation: isolate;
+    min-height: mobile-length(98);
+    overflow: hidden;
+    padding-block: mobile-length(2) mobile-length(6);
+    background-color: #fff;
+    color: #504e4e;
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: -1;
+      inset-block-start: mobile-length(8.47);
+      width: mobile-length(122.629);
+      height: mobile-length(68.673);
+      background: url("../../image/shared/leaf-sprig.webp") center bottom / 100% 100% no-repeat;
+      opacity: 0.7;
+      content: "";
+    }
+
+    &::before {
+      inset-inline-start: mobile-length(-39.625);
+      transform: rotate(50.06deg);
+    }
+
+    &::after {
+      inset-inline-end: mobile-length(-48.415);
+      transform: rotate(129.94deg) scaleY(-1);
+    }
+  }
+
+  .p-points__brand-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: mobile-length(0.938);
+    line-height: mobile-length(44.089);
+  }
+
+  .p-points__brand,
+  .p-points__reading {
+    color: #f18993;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  }
+
+  .p-points__brand {
+    font-size: mobile-length(29.392);
+    font-weight: 700;
+  }
+
+  .p-points__reading {
+    font-size: mobile-length(16.05);
+    font-weight: 900;
+  }
+
+  .p-points__particle {
+    margin-inline-start: mobile-length(8);
+    font-size: mobile-length(23.983);
+    font-weight: 500;
+  }
+
+  .p-points__title-line {
+    display: block;
+    font-size: mobile-length(31.12);
+    font-weight: 700;
+    line-height: mobile-length(45.177);
+  }
+
+  .p-points__emphasis {
+    position: relative;
+    isolation: isolate;
+
+    .p-points__emphasis-suffix {
+      font-size: mobile-length(27.12);
+    }
+
+    &::after {
+      position: absolute;
+      z-index: -1;
+      inset-block-end: mobile-length(-2);
+      inset-inline-start: mobile-length(-2);
+      width: mobile-length(69.1379);
+      aspect-ratio: 69.1379 / 16.6338;
+      background: url("../../image/points/underline.svg") center / contain no-repeat;
+      transform: rotate(5.91deg);
+      content: "";
+    }
+  }
+
+  .p-points__body {
+    display: flow-root;
+    background: linear-gradient(to bottom, #504e4e 0 calc(100% - #{mobile-length(72)}), transparent calc(100% - #{mobile-length(72)}));
+  }
+
+  .p-points__list {
+    display: grid;
+    gap: mobile-length(44);
+    width: mobile-length(339);
+    margin: mobile-length(38) auto 0;
+  }
+
+  .p-points__card {
+    position: relative;
+    min-height: mobile-length(327);
+    padding: mobile-length(36) mobile-length(6) mobile-length(19);
+    border-radius: mobile-length(20);
+    background-color: #f18993;
+    box-shadow:
+      inset 0 mobile-length(6) mobile-length(4) rgb(255 255 255 / 25%),
+      mobile-length(2) mobile-length(2) mobile-length(4) rgb(255 255 255 / 85%);
+  }
+
+  .p-points__number {
+    position: absolute;
+    inset-block-start: mobile-length(-33);
+    inset-inline-start: 50%;
+    display: grid;
+    place-items: center;
+    width: mobile-length(101);
+    height: mobile-length(69);
+    padding-block-end: mobile-length(5);
+    background: url("../../image/points/cloud.webp") center bottom / 100% 100% no-repeat;
+    color: #504e4e;
+    font-size: mobile-length(35.859);
+    font-weight: 500;
+    line-height: 1;
+    transform: translateX(-50%);
+  }
+
+  .p-points__name {
+    color: #ffee57;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(37.891);
+    font-weight: 700;
+    line-height: mobile-length(31.417);
+  }
+
+  .p-points__description {
+    margin-block-start: mobile-length(15.6);
+    color: #504e4e;
+    font-size: mobile-length(21.775);
+    line-height: mobile-length(29.02);
+    letter-spacing: mobile-length(0.871);
+  }
+
+  .p-points__icon {
+    width: mobile-length(89);
+    margin: mobile-length(5.94) auto 0;
+  }
+
+  .p-points__summary {
+    margin-block-start: mobile-length(9.2);
+    font-size: mobile-length(26.305);
+    font-weight: 500;
+    line-height: mobile-length(31.162);
+  }
+
+  .p-points__closing {
+    position: relative;
+    isolation: isolate;
+    padding-block: mobile-length(23.09) mobile-length(90);
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(26.098);
+    font-weight: 700;
+    line-height: mobile-length(39.147);
+
+    &::before,
+    &::after {
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+      content: "";
+    }
+
+    &::before {
+      inset: 0;
+      background-image: url("../../image/points/stars.webp"), url("../../image/points/stars.webp");
+      background-position:
+        left mobile-length(-6) top mobile-length(-20),
+        left mobile-length(309) top mobile-length(57);
+      background-size: mobile-length(115) mobile-length(102);
+      background-repeat: no-repeat;
+    }
+
+    &::after {
+      inset-block-start: mobile-length(116);
+      inset-inline-start: mobile-length(-3);
+      width: mobile-length(384);
+      aspect-ratio: 384 / 77;
+      background: url("../../image/points/curve.svg") center / contain no-repeat;
+    }
+  }
+
+  .p-points__with {
+    margin-inline-start: mobile-length(12);
+  }
+
+  .p-points__moon {
+    position: absolute;
+    inset-block-start: mobile-length(119);
+    inset-inline-start: mobile-length(146);
+    width: mobile-length(72);
+    height: mobile-length(58);
+    background: url("../../image/points/moon.webp") center bottom / 100% 100% no-repeat;
+  }
+}

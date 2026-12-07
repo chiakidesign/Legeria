@@ -1,0 +1,261 @@
+@use "sass:list" as *;
+@use "../function/functions" as *;
+
+.p-final-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  background-color: #504e4e;
+  color: #fff;
+  text-align: center;
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: mobile-length(2.72);
+    width: mobile-length(122.629);
+    height: mobile-length(68.673);
+    background: url("../../image/shared/leaf-sprig.webp") center bottom / 100% 100% no-repeat;
+    opacity: 0.7;
+    pointer-events: none;
+    content: "";
+  }
+
+  &::before {
+    inset-inline-start: mobile-length(-48.625);
+    transform: rotate(50.06deg);
+  }
+
+  &::after {
+    inset-inline-end: mobile-length(-44.415);
+    transform: rotate(129.94deg) scaleY(-1);
+  }
+
+  .p-final-cta__title,
+  .p-final-cta__message {
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  }
+
+  .p-final-cta__title {
+    padding-block-start: mobile-length(48);
+    padding-inline-start: mobile-length(22);
+    font-size: mobile-length(39.676);
+    font-weight: 700;
+    line-height: mobile-length(52.5);
+
+    .p-final-cta__title-particle {
+      font-size: mobile-length(31.68);
+    }
+  }
+
+  .p-final-cta__message {
+    position: relative;
+    min-height: mobile-length(26);
+    margin-block-start: mobile-length(14);
+    color: #ffdee1;
+    white-space: nowrap;
+  }
+
+  .p-final-cta__message-lead {
+    position: absolute;
+    inset-block-start: mobile-length(0.97);
+    inset-inline-start: mobile-length(113);
+    font-size: mobile-length(15.719);
+    font-weight: 900;
+    line-height: mobile-length(23.579);
+    transform: translateX(-50%);
+
+    span:nth-child(2) {
+      font-size: mobile-length(13.217);
+    }
+
+    span:nth-child(3) {
+      font-size: mobile-length(19.222);
+    }
+
+    span:last-child {
+      font-size: mobile-length(13.717);
+    }
+  }
+
+  .p-final-cta__message-arc {
+    font-size: mobile-length(20.757);
+    font-weight: 500;
+    line-height: mobile-length(31.135);
+
+    span {
+      position: absolute;
+      transform: translate(-50%, -50%) rotate(var(--rotation));
+    }
+
+    // Glyph centers are relative to the message, whose top edge is at y=6978 in Figma.
+    $glyphs: (182.23, 13.87, -15.3deg), (199.36, 11.11, -17.23deg),
+      (216.93, 9.11, -12.63deg), (239.14, 8.54, 14.51deg),
+      (260.55, 10.71, 9.09deg), (281.54, 9.76, -4.75deg),
+      (300.52, 10.92, -6.07deg), (319.56, 8.73, -2.26deg);
+
+    @for $index from 1 through length($glyphs) {
+      $glyph: nth($glyphs, $index);
+
+      span:nth-child(#{$index}) {
+        inset-inline-start: mobile-length(nth($glyph, 1));
+        inset-block-start: mobile-length(nth($glyph, 2));
+        --rotation: #{nth($glyph, 3)};
+      }
+    }
+
+    span:nth-child(n + 4):nth-child(-n + 6) {
+      font-weight: 700;
+    }
+
+    span:nth-child(n + 7) {
+      font-size: mobile-length(16.77);
+    }
+  }
+
+  .p-final-cta__offer {
+    position: relative;
+    display: block;
+    width: mobile-length(347.727);
+    min-height: mobile-length(114.205);
+    margin: mobile-length(20.17) auto mobile-length(66.625);
+    border-radius: mobile-length(19.92);
+    background: linear-gradient(180.24deg, #ffa4ae 0.62%, #d35b67 55.7%, #bd3c49 99.38%);
+    box-shadow:
+      inset 0 mobile-length(6) mobile-length(4) rgb(255 255 255 / 25%),
+      mobile-length(2) mobile-length(2) mobile-length(4) rgb(255 255 255 / 85%);
+    color: #fff;
+    font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+    font-weight: 500;
+    text-align: start;
+
+    &::before,
+    &::after {
+      position: absolute;
+      content: "";
+    }
+
+    &::before {
+      inset-block-start: mobile-length(45.32);
+      inset-inline-start: mobile-length(10.11);
+      width: mobile-length(28.125);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: #fff;
+    }
+
+    &::after {
+      inset-block-start: mobile-length(53.2);
+      inset-inline-start: mobile-length(20.2);
+      width: mobile-length(11);
+      height: mobile-length(12.5);
+      background-color: #f18993;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:not(:focus-visible):not(:active) {
+        animation: final-cta-shake 1.3s ease-out 1s infinite;
+      }
+    }
+
+    &:focus-visible {
+      outline: mobile-length(2) solid #ffee57;
+      outline-offset: mobile-length(5);
+    }
+  }
+
+  .p-final-cta__limited {
+    position: absolute;
+    inset-block-start: mobile-length(9.92);
+    inset-inline-start: mobile-length(49.51);
+    display: grid;
+    place-content: center;
+    width: mobile-length(89.217);
+    height: mobile-length(20.52);
+    border-radius: mobile-length(6.245);
+    background-color: #f7f3ef;
+    color: #f18993;
+    font-size: mobile-length(17.354);
+  }
+
+  .p-final-cta__price {
+    position: absolute;
+    inset-block-start: mobile-length(27.5);
+    inset-inline-start: mobile-length(49.02);
+    font-size: mobile-length(29.128);
+    line-height: mobile-length(55);
+    white-space: nowrap;
+
+    .p-final-cta__price-amount {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      font-size: mobile-length(47.187);
+      font-weight: 700;
+      letter-spacing: mobile-length(-1.4156);
+    }
+  }
+
+  .p-final-cta__discount {
+    position: absolute;
+    inset-block-start: mobile-length(6.38);
+    inset-inline-start: mobile-length(208.55);
+    display: grid;
+    place-content: center;
+    width: mobile-length(73.454);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-color: #504e4e;
+    color: #ffee57;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+    font-size: mobile-length(23.42);
+    font-weight: 600;
+    line-height: mobile-length(25.804);
+    text-align: center;
+
+    .p-final-cta__discount-suffix {
+      font-size: mobile-length(20.632);
+    }
+  }
+
+  .p-final-cta__action {
+    position: absolute;
+    inset-block-start: mobile-length(80.26);
+    inset-inline-start: mobile-length(46.87);
+    font-size: mobile-length(21.314);
+    line-height: mobile-length(31.971);
+  }
+
+  .p-final-cta__model {
+    position: absolute;
+    inset-block-start: mobile-length(-10.93);
+    inset-inline-start: mobile-length(286.95);
+    width: mobile-length(59.659);
+    height: mobile-length(138.92);
+    overflow: hidden;
+    pointer-events: none;
+
+    .p-final-cta__photo {
+      position: absolute;
+      inset-block-start: -37.74%;
+      inset-inline-start: -0.07%;
+      width: 100.15%;
+      height: 137.74%;
+    }
+  }
+}
+
+@keyframes final-cta-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  50%, 70% {
+    transform: translateX(rem(3));
+  }
+
+  60%, 80% {
+    transform: translateX(rem(-3));
+  }
+}
